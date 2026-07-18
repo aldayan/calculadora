@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Prestaciones Laborales y Retenciones (TSS e ISR) República Dominicana</title>
+    <meta name="description" content="Calculadora gratuita de prestaciones laborales, liquidación, retenciones de TSS (SFS 3.04%, AFP 2.87%) e ISR según escala vigente en República Dominicana. Código de Trabajo.">
+    <meta name="keywords" content="calculadora prestaciones laborales, TSS, SFS, AFP, ISR, República Dominicana, liquidación, código de trabajo, seguro social, impuesto sobre la renta">
+    <meta name="author" content="Calculadora RD">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+    <link rel="canonical" href="https://tudominio.com/calculadora/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tudominio.com/calculadora/">
+    <meta property="og:title" content="Calculadora de Prestaciones Laborales y Retenciones RD">
+    <meta property="og:description" content="Calcula tus prestaciones laborales, liquidación y retenciones de TSS e ISR en República Dominicana. Gratis y fácil.">
+    <meta property="og:image" content="https://tudominio.com/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tudominio.com/calculadora/">
+    <meta name="twitter:title" content="Calculadora de Prestaciones Laborales y Retenciones RD">
+    <meta name="twitter:description" content="Calcula tus prestaciones laborales, liquidación y retenciones de TSS e ISR en República Dominicana.">
+
+    <!-- Tailwind CSS por CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ocultar flechas del input number */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Transición suave de modales */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        /* Switch toggle personalizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 26px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #4f46e5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Banner de anuncio placeholder */
+        .ad-placeholder {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            color: #64748b;
+            min-height: 100px;
+        }
+    </style>
+
+    <!-- JSON-LD: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculadora de Prestaciones Laborales y Retenciones RD",
+      "description": "Calculadora gratuita de prestaciones laborales, liquidación, retenciones de TSS (SFS 3.04%, AFP 2.87%) e ISR según escala vigente en República Dominicana.",
+      "url": "https://tudominio.com/calculadora/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "DOP"
+      },
+      "featureList": [
+        "Cálculo de SFS (3.04%)",
+        "Cálculo de AFP (2.87%)",
+        "Cálculo de ISR por escala progresiva",
+        "Prestaciones laborales: Preaviso, Cesantía, Vacaciones, Regalía Pascual",
+        "Aplicación de tope salarial del TSS"
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD: FAQPage para SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué son las prestaciones laborales en República Dominicana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las prestaciones laborales en República Dominicana son derechos establecidos en el Código de Trabajo que incluyen Preaviso, Cesantía, Vacaciones proporcionales y Regalía Pascual. Se pagan al finalizar la relación laboral por despido injustificado o renuncia con justa causa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calculan los descuentos de TSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El TSS descuenta el 3.04% para el Seguro Familiar de Salud (SFS) y el 2.87% para el AFP (Administradora de Fondos de Pensiones), totalizando 5.91%. Estos porcentajes se aplican sobre el salario cotizable, que tiene un tope máximo anual establecido por el Consejo Nacional de Seguridad Social."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la escala del ISR vigente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La escala mensual del ISR en RD es: exento hasta RD$34,685.01; 15% sobre el excedente hasta RD$52,027; 20% sobre el excedente hasta RD$72,260; y 25% sobre lo que exceda de RD$72,260. El ISR se calcula sobre el salario neto después de descuentos de TSS."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- AdSense (comentado - reemplaza ca-pub-XXXXXXXX con tu ID) -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+    -->
+
+    <!-- Favicon SVG inline -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-700 text-white sticky top-0 z-40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <span class="text-2xl mr-2">🧮</span>
+                    <h1 class="text-xl font-bold">Calculadora de Prestaciones RD</h1>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#calculadora" class="hover:text-indigo-200 transition-colors font-medium">Calculadora</a>
+                    <a href="#informacion" class="hover:text-indigo-200 transition-colors font-medium">Información</a>
+                    <a href="#contacto" class="hover:text-indigo-200 transition-colors font-medium">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BANNER ADSENSE ACÁ #1 - Debajo del navbar -->
+    <div class="max-w-6xl mx-auto px-4 mt-6">
+        <div class="ad-container ad-placeholder rounded-lg" style="min-height: 120px;">
+            <!-- BANNER ADSENSE ACÁ -->
+            <!--
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="horizontal"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+            <span>Espacio para banner AdSense (horizontal)</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- Sección Calculadora -->
+        <section id="calculadora" class="mb-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-6 text-center">Calculadora de Prestaciones y Retenciones</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Columna Izquierda: Formulario -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-4">Ingresa tus datos</h3>
+
+                    <form id="calcForm" class="space-y-5">
+                        <!-- Sueldo Mensual -->
+                        <div>
+                            <label for="sueldo" class="block text-sm font-medium text-slate-700 mb-2">
+                                Sueldo Mensual (RD$)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">RD$</span>
+                                <input
+                                    type="text"
+                                    id="sueldo"
+                                    placeholder="50,000.00"
+                                    class="w-full pl-14 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg font-semibold"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Tiempo Trabajado -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">
+                                Tiempo Trabajado
+                            </label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <input
+                                        type="number"
+                                        id="anios"
+                                        placeholder="Años"
+                                        min="0"
+                                        value="0"
+                                        class="w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-center font-medium"
+                                    >
+                                    <span class="block text-xs text-slate-500 mt-1 text-center">Años</span>
+                                </div>
+                                <div>
+                                    <input
+                                        type="number"
+                                        id="meses"
+                                        placeholder="Meses"
+                                        min="0"
+                                        max="11"
+                                        value="0"
+                                        class="w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-center font-medium"
+                                    >
+                                    <span class="block text-xs text-slate-500 mt-1 text-center">Meses</span>
+                                </div>
+                                <div>
+                                    <input
+                                        type="number"
+                                        id="dias"
+                                        placeholder="Días"
+                                        min="0"
+                                        max="29"
+                                        value="0"
+                                        class="w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-center font-medium"
+                                    >
+                                    <span class="block text-xs text-slate-500 mt-1 text-center">Días</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Switch Preaviso y Cesantía -->
+                        <div class="flex items-center space-x-3 bg-indigo-50 p-4 rounded-lg">
+                            <label class="switch">
+                                <input type="checkbox" id="prestacionesSwitch">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="text-sm font-medium text-indigo-900">Incluir Preaviso y Cesantía</span>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button
+                                type="button"
+                                id="btnCalcular"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors shadow-md"
+                            >
+                                Calcular
+                            </button>
+                            <button
+                                type="button"
+                                id="btnLimpiar"
+                                class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-3 px-6 rounded-lg transition-colors"
+                            >
+                                Limpiar
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Aviso calculadora -->
+                    <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                        <p class="text-xs text-amber-800">
+                            <span class="font-semibold">⚠️ Nota:</span> Esta calculadora proporciona una <strong>estimación</strong> basada en el Código de Trabajo de RD. Los valores oficiales pueden variar según antigüedad exacta, vacaciones disfrutadas y salarios variables. Consulta al Ministerio de Trabajo o un profesional para cálculos oficiales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Resultados -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-4">Resultados</h3>
+
+                    <div id="resultados" class="space-y-4">
+                        <!-- Estado inicial: mensaje -->
+                        <div class="text-center py-12 text-slate-400">
+                            <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <p class="text-lg">Ingresa tu sueldo y tiempo trabajado<br>para ver los resultados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER ADSENSE ACÁ #2 - Entre artículos informativos -->
+        <div class="ad-container ad-placeholder rounded-lg mb-10" style="min-height: 280px;">
+            <!-- BANNER ADSENSE ACÁ -->
+            <!--
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+            <span>Espacio para banner AdSense (rectangular)</span>
+        </div>
+
+        <!-- Sección Información (Contenido SEO +600 palabras) -->
+        <section id="informacion" class="prose prose-indigo max-w-none mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">¿Qué son las Prestaciones Laborales en República Dominicana?</h2>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Las <strong>prestaciones laborales</strong> en República Dominicana son derechos fundamentales establecidos en el Código de Trabajo (Ley 16-92) que protegen a los trabajadores al finalizar su relación laboral. Estas prestaciones constituyen una compensación económica que el empleador debe pagar al trabajador cuando el vínculo laboral concluye, ya sea por despido injustificado, despido sin justa causa, renuncia con justa causa, o finalización de contrato por tiempo determinado.
+                </p>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Las principales prestaciones incluyen el <strong>Preaviso</strong>, que es un aviso previo que debe dar el empleador antes de despedir a un trabajador, y cuya compensación en dinero varía según la antigüedad (7 días para 3-6 meses, 14 días para 6-12 meses, y 28 días para más de 1 año). La <strong>Cesantía</strong> es una indemnización por despido que también depende del tiempo trabajado (6 días para 3-6 meses, 13 días para 6-12 meses, y 21 días por año para empleados de 1-5 años, aumentando a 23 días por año después de 5 años).
+                </p>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Además, el trabajador tiene derecho a <strong>Vacaciones Proporcionales</strong> no disfrutadas, calculadas sobre la base de 14 días por año (los primeros 5 años) o 18 días por año (después de 5 años), prorrateadas según el tiempo laborado en el año en curso. La <strong>Regalía Pascual</strong> (Salario de Navidad) también se paga proporcionalmente al tiempo trabajado en el año, equivalente a un salario mensual por cada año completo o fracción proporcional. Estas prestaciones se calculan sobre el salario ordinario mensual o diario, y su pago es obligatorio según el Código de Trabajo, constituyendo una proteccion vital para la estabilidad económica del trabajador dominicano.
+                </p>
+
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 mt-10">¿Cómo se calculan los descuentos de TSS (SFS y AFP)?</h2>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    La <strong>Tesorería de la Seguridad Social (TSS)</strong> de República Dominicana realiza descuentos obligatorios al salario de los trabajadores formales para financiar el sistema de seguridad social. Estos descuentos consisten en dos contribuciones principales: el <strong>Seguro Familiar de Salud (SFS)</strong> con una tasa del <strong>3.04%</strong> y el <strong>Ahorro Pensiones (AFP)</strong> con una tasa del <strong>2.87%</strong>, sumando un total del <strong>5.91%</strong> del salario cotizable.
+                </p>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Es importante destacar que estos porcentajes no se aplican sobre el salario completo si este excede el <strong>salario máximo cotizable</strong> (tope salarial) establecido anualmente por el Consejo Nacional de Seguridad Social (CNSS). Este tope, que para 2024-2025 ronda los RD$190,000, significa que los salarios superiores a ese monto solo cotizan sobre el tope. Por ejemplo, si un trabajador gana RD$250,000 mensuales, el SFS y AFP se calcularán sobre RD$190,000, no sobre el salario total.
+                </p>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    El SFS financia la cobertura médica del trabajador y su familia (plan básico y complementario), mientras que el AFP constituye el ahorro individual para la pensión de jubilación. Ambos descuentos se realizan directamente de la nómina y aparecen detallados en la constancia de salarios emitida por la TSS. El empleador también realiza contribuciones patronales adicionales (8.70% para AFP y 4.55% para ARS, entre otras), pero estas no se descuentan del salario del trabajador. El cálculo correcto de estos descuentos es fundamental para determinar el <strong>salario neto</strong> sobre el cual se aplicará luego el Impuesto Sobre la Renta (ISR).
+                </p>
+
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 mt-10">Escala del Impuesto Sobre la Renta (ISR) Vigente</h2>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    El <strong>Impuesto Sobre la Renta (ISR)</strong> en República Dominicana es un impuesto progresivo que grava los ingresos de las personas físicas según una escala establecida por la Dirección General de Impuestos Internos (DGII). Este impuesto se calcula sobre el <strong>salario neto</strong>, que es el salario bruto menos las deducciones obligatorias de TSS (SFS y AFP). La escala se actualiza periódicamente mediante decretos, y para 2024-2025 mantiene la estructura de cuatro tramos progresivos.
+                </p>
+
+                <div class="overflow-x-auto my-6">
+                    <table class="min-w-full bg-white border border-slate-200 rounded-lg shadow">
+                        <thead class="bg-indigo-700 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left font-semibold">Tramo</th>
+                                <th class="py-3 px-4 text-right font-semibold">Salario Mensual Neto</th>
+                                <th class="py-3 px-4 text-center font-semibold">Tasa</th>
+                                <th class="py-3 px-4 text-right font-semibold">Fijo del Tramo Anterior</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-emerald-50">
+                                <td class="py-3 px-4">1</td>
+                                <td class="py-3 px-4 text-right">Hasta RD$34,685.01</td>
+                                <td class="py-3 px-4 text-center font-semibold text-emerald-700">Exento</td>
+                                <td class="py-3 px-4 text-right">RD$0.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">2</td>
+                                <td class="py-3 px-4 text-right">RD$34,685.01 – RD$52,027.00</td>
+                                <td class="py-3 px-4 text-center font-semibold">15%</td>
+                                <td class="py-3 px-4 text-right">RD$0.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">3</td>
+                                <td class="py-3 px-4 text-right">RD$52,027.01 – RD$72,260.00</td>
+                                <td class="py-3 px-4 text-center font-semibold">20%</td>
+                                <td class="py-3 px-4 text-right">RD$2,601.30</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="py-3 px-4">4</td>
+                                <td class="py-3 px-4 text-right">Más de RD$72,260.00</td>
+                                <td class="py-3 px-4 text-center font-semibold">25%</td>
+                                <td class="py-3 px-4 text-right">RD$6,647.90</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Para calcular el ISR, se toma el salario neto después de TSS y se le resta el exento del primer tramo (RD$34,685.01). Al excedente se le aplica la tasa correspondiente según el tramo en que caiga, sumando el fijo acumulado de los tramos anteriores. Por ejemplo, un trabajador con un salario neto de RD$50,000 pagaría: (50,000 − 34,685.01) × 15% = RD$2,297.25 de ISR. El empleador retiene este monto mensualmente y lo deposita a la DGII, entregando al trabajador una constancia de retenciones anualmente para la declaración de juramento.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                <h3 class="text-2xl font-bold text-indigo-700 mb-4">¿Tienes preguntas o sugerencias?</h3>
+                <p class="text-slate-600 mb-6">
+                    Esta calculadora es gratuita y de uso libre. Si encuentras algún error o tienes sugerencias para mejorarla, contáctanos.
+                </p>
+                <a href="mailto:contacto@tudominio.com" class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    Enviar correo
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BANNER ADSENSE ACÁ #3 - Footer -->
+    <div class="max-w-6xl mx-auto px-4 mb-6">
+        <div class="ad-container ad-placeholder rounded-lg" style="min-height: 100px;">
+            <!-- BANNER ADSENSE ACÁ -->
+            <!--
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="horizontal"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+            <span>Espacio para banner AdSense (horizontal footer)</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <p class="text-slate-400">© <?php echo date('Y'); ?> Calculadora de Prestaciones RD. Todos los derechos reservados.</p>
+                    <p class="text-sm text-slate-500 mt-1">Herramienta gratuita para cálculos estimados en República Dominicana.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-sm">
+                    <button onclick="openModal('modalPrivacidad')" class="text-indigo-400 hover:text-indigo-300 transition-colors">Política de Privacidad</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="openModal('modalTerminos')" class="text-indigo-400 hover:text-indigo-300 transition-colors">Términos de Uso</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="openModal('modalContacto')" class="text-indigo-400 hover:text-indigo-300 transition-colors">Contacto</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Política de Privacidad -->
+    <div id="modalPrivacidad" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="modal-content bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-indigo-700">Política de Privacidad</h3>
+                <button onclick="closeModal('modalPrivacidad')" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-slate-700">
+                <p><strong>Última actualización:</strong> Enero 2025</p>
+
+                <h4 class="font-bold text-slate-900">1. Información que recopilamos</h4>
+                <p>Esta calculadora funciona <strong>100% en el navegador</strong> (client-side). No recopilamos, almacenamos ni transmitimos ningún dato personal que ingreses. Todos los cálculos se realizan localmente en tu dispositivo.</p>
+
+                <h4 class="font-bold text-slate-900">2. Cookies de Google AdSense</h4>
+                <p>Utilizamos <strong>Google AdSense</strong> para mostrar anuncios publicitarios. Google puede utilizar cookies (incluyendo la cookie de DoubleClick) para servir anuncios basados en tus visitas previas a este sitio u otros sitios web. Puedes desactivar las cookies de DoubleClick accediendo al <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Panel de Preferencias de Anuncios de Google</a> o visitando <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">www.aboutads.info</a>.</p>
+
+                <h4 class="font-bold text-slate-900">3. Datos de navegación</h4>
+                <p>Nuestro servidor puede registrar automáticamente información de navegación estándar (dirección IP, tipo de navegador, páginas visitadas) con fines analíticos y de seguridad. Estos datos son anónimos y no se vinculan a información personal identificable.</p>
+
+                <h4 class="font-bold text-slate-900">4. Google Analytics</h4>
+                <p>Podemos utilizar Google Analytics para analizar el tráfico del sitio. Google Analytics utiliza cookies para recopilar información anónima sobre el uso del sitio. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Política de Privacidad de Google</a> para más detalles.</p>
+
+                <h4 class="font-bold text-slate-900">5. Seguridad</h4>
+                <p>Implementamos medidas de seguridad razonables para proteger tu información. Sin embargo, ninguna transmisión por Internet es 100% segura. Por lo tanto, no podemos garantizar una seguridad absoluta.</p>
+
+                <h4 class="font-bold text-slate-900">6. Menores</h4>
+                <p>Este sitio no está dirigido a menores de 13 años. No recopilamos conscientemente información personal de menores de 13 años.</p>
+
+                <h4 class="font-bold text-slate-900">7. Cambios a esta política</h4>
+                <p>Nos reservamos el derecho de actualizar esta política de privacidad en cualquier momento. Te notificaremos de cambios importantes publicando la nueva política en esta página con una fecha de actualización revisada.</p>
+
+                <h4 class="font-bold text-slate-900">8. Contacto</h4>
+                <p>Si tienes preguntas sobre esta política, contáctanos en: <a href="mailto:contacto@tudominio.com" class="text-indigo-600 hover:underline">contacto@tudominio.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Términos de Uso y Descargo -->
+    <div id="modalTerminos" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="modal-content bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-indigo-700">Términos de Uso y Descargo de Responsabilidad</h3>
+                <button onclick="closeModal('modalTerminos')" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-slate-700">
+                <p><strong>Última actualización:</strong> Enero 2025</p>
+
+                <h4 class="font-bold text-slate-900">1. Naturaleza de la herramienta</h4>
+                <p>Esta calculadora es una <strong>herramienta educativa e informativa</strong> que proporciona estimaciones de prestaciones laborales y retenciones basadas en el Código de Trabajo de República Dominicana y las tasas vigentes de TSS y DGII. <strong>NO es una calculadora oficial</strong> del Ministerio de Trabajo, la Tesorería de la Seguridad Social (TSS), ni la Dirección General de Impuestos Internos (DGII).</p>
+
+                <h4 class="font-bold text-slate-900">2. Descargo de responsabilidad</h4>
+                <p>Los resultados generados por esta calculadora son <strong>estimaciones aproximadas</strong> y pueden diferir de los valores oficiales calculados por las autoridades competentes. Los valores reales de prestaciones dependen de múltiples factores incluyendo:</p>
+                <ul class="list-disc pl-6 space-y-1">
+                    <li>Antigüedad exacta (calendario laboral específico)</li>
+                    <li>Vacaciones disfrutadas durante la relación laboral</li>
+                    <li>Salarios variables, comisiones y horas extras</li>
+                    <li>Aumentos salariales y periodicidad de pagos</li>
+                    <li>Circunstancias específicas del despido o renuncia</li>
+                    <li>Cambios en la legislación laboral vigente</li>
+                </ul>
+
+                <h4 class="font-bold text-slate-900">3. Sin garantía de exactitud</h4>
+                <p>Esta herramienta se proporciona "tal cual" sin garantías de ningún tipo, expresas o implícitas, incluyendo但不 limitado a garantías de exactitud, integridad, idoneidad o disponibilidad. No nos hacemos responsables por pérdidas o daños derivados del uso de esta calculadora.</p>
+
+                <h4 class="font-bold text-slate-900">4. Consulta profesional recomendada</h4>
+                <p><strong>Consulte siempre a un profesional</strong> (abogado laboralista, contador público, o las oficinas del Ministerio de Trabajo de RD) antes de tomar decisiones laborales importantes basadas en los resultados de esta calculadora. Para cálculos oficiales de prestaciones y liquidación, diríjase a la Dirección General de Impuestos Internos (DGII) o al Ministerio de Trabajo.</p>
+
+                <h4 class="font-bold text-slate-900">5. Uso permitido</h4>
+                <p>Esta calculadora es gratuita para uso personal e informativo. Está prohibido utilizarla con fines comerciales, fraudulentos o para engañar a terceros. No somos responsables del mal uso de esta herramienta.</p>
+
+                <h4 class="font-bold text-slate-900">6. Propiedad intelectual</h4>
+                <p>Todo el contenido, diseño, código y funcionalidad de este sitio web es propiedad de sus creadores y está protegido por las leyes de propiedad intelectual. Queda prohibida la reproducción, modificación o distribución sin autorización expresa.</p>
+
+                <h4 class="font-bold text-slate-900">7. Cambios a los términos</h4>
+                <p>Nos reservamos el derecho de modificar estos términos en cualquier momento. El uso continuado de esta calculadora después de cambios constituye aceptación de los nuevos términos.</p>
+
+                <h4 class="font-bold text-slate-900">8. Jurisdicción</h4>
+                <p>Este sitio se rige por las leyes de la República Dominicana. Cualquier disputa estará sujeta a la jurisdicción exclusiva de los tribunales dominicanos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Contacto -->
+    <div id="modalContacto" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="modal-content bg-white rounded-xl shadow-2xl max-w-lg w-full">
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-indigo-700">Contacto</h3>
+                <button onclick="closeModal('modalContacto')" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 text-center">
+                <p class="text-slate-700 mb-6">
+                    ¿Tienes preguntas, sugerencias o encontraste un error en la calculadora? Contáctanos.
+                </p>
+                <a href="mailto:contacto@tudominio.com" class="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    contacto@tudominio.com
+                </a>
+                <p class="text-sm text-slate-500 mt-4">
+                    Responderemos lo antes posible. Gracias por usar nuestra calculadora.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript: Cálculos y Funcionalidad -->
+    <script>
+        // ============================================
+        // CONSTANTES (Fáciles de actualizar)
+        // ============================================
+        const TSS_TOPE   = 190000;    // Salario máximo cotizable TSS (verificar/anual)
+        const TASA_SFS   = 0.0304;    // 3.04% SFS
+        const TASA_AFP   = 0.0287;    // 2.87% AFP
+        const DIV_DIARIO = 23.83;     // Divisor mensual→diario estándar RD
+
+        // ============================================
+        // FORMATEO DE NÚMEROS (RD$)
+        // ============================================
+        function formatRD(amount) {
+            return 'RD$ ' + new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        // Parse input formateado (quita comas)
+        function parseInput(value) {
+            return parseFloat(value.replace(/,/g, '')) || 0;
+        }
+
+        // Formatear mientras se escribe (para el input de sueldo)
+        function formatInput(value) {
+            let cleaned = value.replace(/[^0-9.]/g, '');
+            // Manejar múltiples puntos
+            const parts = cleaned.split('.');
+            let intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            let decPart = parts.length > 1 ? '.' + parts[1].slice(0, 2) : '';
+            return intPart + decPart;
+        }
+
+        // ============================================
+        // CÁLCULOS PRINCIPALES
+        // ============================================
+
+        // Calcular ISR según escala progresiva
+        function calcularISR(baseGravable) {
+            if (baseGravable <= 34685.01) return 0;
+            if (baseGravable <= 52027.00) return (baseGravable - 34685.01) * 0.15;
+            if (baseGravable <= 72260.00) return (baseGravable - 52027.00) * 0.20 + 2601.30;
+            return (baseGravable - 72260.00) * 0.25 + 6647.90;
+        }
+
+        // Calcular días de Preaviso según antigüedad (Art. 76)
+        function diasPreavisoSegunTiempo(totalMeses) {
+            if (totalMeses < 3) return 0;
+            if (totalMeses < 6) return 7;
+            if (totalMeses < 12) return 14;
+            return 28; // 1-5 años y >5 años: 28 días
+        }
+
+        // Calcular días de Cesantía según antigüedad (Art. 80)
+        function diasCesantiaSegunTiempo(totalMeses, totalAnios) {
+            if (totalMeses < 3) return 0;
+            if (totalMeses < 6) return 6;
+            if (totalMeses < 12) return 13;
+
+            // 1 año o más: 21 días por año (1-5 años) + 23 días por año (>5 años)
+            const diasPrimeros5Anios = Math.min(totalAnios, 5) * 21;
+            const diasDespues5Anios = Math.max(totalAnios - 5, 0) * 23;
+            return diasPrimeros5Anios + diasDespues5Anios;
+        }
+
+        // ============================================
+        // FUNCIÓN PRINCIPAL DE CÁLCULO
+        // ============================================
+        function calcular() {
+            // Obtener valores
+            const sueldo = parseInput(document.getElementById('sueldo').value);
+            const anios = parseInt(document.getElementById('anios').value) || 0;
+            const meses = parseInt(document.getElementById('meses').value) || 0;
+            const dias = parseInt(document.getElementById('dias').value) || 0;
+            const incluirPrestaciones = document.getElementById('prestacionesSwitch').checked;
+
+            // Validación básica
+            if (!sueldo || sueldo <= 0) {
+                mostrarError('Por favor, ingresa tu sueldo mensual.');
+                return;
+            }
+
+            // ======================
+            // CÁLCULO DE RETENCIONES
+            // ======================
+
+            // TSS (sobre salario cotizable con tope)
+            const salarioCotizable = Math.min(sueldo, TSS_TOPE);
+            const sfs = salarioCotizable * TASA_SFS;
+            const afp = salarioCotizable * TASA_AFP;
+            const tss = sfs + afp;
+
+            // ISR (sobre salario neto después de TSS)
+            const baseISR = sueldo - tss;
+            const isr = calcularISR(baseISR);
+
+            // Salario neto mensual
+            const netoMensual = sueldo - tss - isr;
+
+            // ======================
+            // CÁLCULO DE PRESTACIONES
+            // ======================
+
+            const totalMeses = anios * 12 + meses + dias / 30;
+            const totalAnios = totalMeses / 12;
+            const salarioDiario = sueldo / DIV_DIARIO;
+
+            // Preaviso (solo si switch ON)
+            let preaviso = 0;
+            let diasPreaviso = 0;
+            if (incluirPrestaciones) {
+                diasPreaviso = diasPreavisoSegunTiempo(totalMeses);
+                preaviso = salarioDiario * diasPreaviso;
+            }
+
+            // Cesantía (solo si switch ON)
+            let cesantia = 0;
+            let diasCesantia = 0;
+            if (incluirPrestaciones) {
+                diasCesantia = diasCesantiaSegunTiempo(totalMeses, totalAnios);
+                cesantia = salarioDiario * diasCesantia;
+            }
+
+            // Vacaciones (siempre)
+            const diasVacPorAnio = totalAnios > 5 ? 18 : 14;
+            const vacaciones = salarioDiario * diasVacPorAnio * totalAnios;
+
+            // Regalía Pascual (siempre, proporcional)
+            const regalia = sueldo * Math.min(totalMeses, 12) / 12;
+
+            // Total liquidación
+            const totalLiquidacion = preaviso + cesantia + vacaciones + regalia;
+
+            // ======================
+            // MOSTRAR RESULTADOS
+            // ======================
+            mostrarResultados({
+                sueldo, sfs, afp, tss, isr, netoMensual,
+                preaviso, cesantia, vacaciones, regalia, totalLiquidacion,
+                incluirPrestaciones
+            });
+        }
+
+        // ============================================
+        // RENDERIZAR RESULTADOS
+        // ============================================
+        function mostrarResultados(data) {
+            const container = document.getElementById('resultados');
+
+            container.innerHTML = `
+                <!-- Retenciones TSS e ISR -->
+                <div class="space-y-3 mb-6">
+                    <h4 class="font-semibold text-slate-700 border-b border-slate-200 pb-2">Retenciones Mensuales</h4>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">SFS (3.04%)</span>
+                        <span class="font-medium">${formatRD(data.sfs)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">AFP (2.87%)</span>
+                        <span class="font-medium">${formatRD(data.afp)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                        <span class="font-semibold text-slate-700">Total TSS</span>
+                        <span class="font-bold text-slate-800">${formatRD(data.tss)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">ISR</span>
+                        <span class="font-medium">${formatRD(data.isr)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-indigo-50 p-3 rounded-lg border border-indigo-200">
+                        <span class="font-bold text-indigo-900 text-lg">Salario Neto Mensual</span>
+                        <span class="font-bold text-emerald-600 text-xl">${formatRD(data.netoMensual)}</span>
+                    </div>
+                </div>
+
+                <!-- Prestaciones -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-slate-700 border-b border-slate-200 pb-2">Prestaciones Laborales</h4>
+
+                    ${data.incluirPrestaciones ? `
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Preaviso</span>
+                            <span class="font-medium">${formatRD(data.preaviso)}</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Cesantía</span>
+                            <span class="font-medium">${formatRD(data.cesantia)}</span>
+                        </div>
+                    ` : `
+                        <p class="text-sm text-slate-500 italic mb-2">Activa el switch para incluir Preaviso y Cesantía</p>
+                    `}
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">Vacaciones Proporcionales</span>
+                        <span class="font-medium">${formatRD(data.vacaciones)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">Regalía Pascual Proporcional</span>
+                        <span class="font-medium">${formatRD(data.regalia)}</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-emerald-50 p-3 rounded-lg border border-emerald-200 mt-4">
+                        <span class="font-bold text-emerald-900 text-lg">Total Liquidación</span>
+                        <span class="font-bold text-emerald-700 text-xl">${formatRD(data.totalLiquidacion)}</span>
+                    </div>
+                </div>
+
+                <!-- Nota disclaimer -->
+                <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
+                    <span class="font-semibold">ℹ️ Estimación:</span> Valores aproximados basados en Código de Trabajo RD.
+                    Tope TSS aplicado: RD$${TSS_TOPE.toLocaleString('en-US')}. Consulta al Ministerio de Trabajo o DGII para cálculos oficiales.
+                </div>
+            `;
+        }
+
+        // Mostrar error
+        function mostrarError(mensaje) {
+            const container = document.getElementById('resultados');
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <p class="text-lg text-amber-600 font-medium">${mensaje}</p>
+                </div>
+            `;
+        }
+
+        // Limpiar formulario
+        function limpiar() {
+            document.getElementById('sueldo').value = '';
+            document.getElementById('anios').value = '0';
+            document.getElementById('meses').value = '0';
+            document.getElementById('dias').value = '0';
+            document.getElementById('prestacionesSwitch').checked = false;
+
+            document.getElementById('resultados').innerHTML = `
+                <div class="text-center py-12 text-slate-400">
+                    <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="text-lg">Ingresa tu sueldo y tiempo trabajado<br>para ver los resultados</p>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // MODALES
+        // ============================================
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Cerrar modal al hacer clic en backdrop
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Formatear input de sueldo mientras se escribe
+            const sueldoInput = document.getElementById('sueldo');
+            sueldoInput.addEventListener('input', (e) => {
+                const cursor = e.target.selectionStart;
+                const valor = e.target.value;
+                const formateado = formatInput(valor);
+                e.target.value = formateado;
+                // Mover cursor al final para evitar saltos incómodos
+                e.target.setSelectionRange(formateado.length, formateado.length);
+            });
+
+            // Botón Calcular
+            document.getElementById('btnCalcular').addEventListener('click', calcular);
+
+            // Botón Limpiar
+            document.getElementById('btnLimpiar').addEventListener('click', limpiar);
+
+            // Permitir Enter en el input de sueldo para calcular
+            sueldoInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') calcular();
+            });
+        });
+    </script>
+</body>
+</html>
